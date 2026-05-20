@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Sản Phẩm - SNEAKER</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chitietsanpham.css">
+    <style>
+        .modal-nen { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+        .modal-noi-dung { background-color: #fff; padding: 30px; border-radius: 8px; width: 450px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.2); animation: hienLen 0.3s ease-out; }
+        @keyframes hienLen { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-noi-dung h2 { color: #28a745; margin-top: 0; font-size: 22px; }
+        .modal-sp { display: flex; align-items: center; text-align: left; background: #f9f9f9; padding: 15px; margin: 20px 0; border: 1px solid #eee; }
+        .modal-sp img { width: 80px; height: 80px; object-fit: cover; margin-right: 15px; border: 1px solid #ddd; }
+        .modal-sp-info p { margin: 5px 0; font-size: 14px; color: #555; }
+        .modal-nut { display: flex; gap: 10px; }
+        .btn-tiep-tuc, .btn-thanh-toan { flex: 1; padding: 12px; font-weight: bold; cursor: pointer; border: none; font-size: 14px; }
+        .btn-tiep-tuc { background: #eee; color: #333; }
+        .btn-tiep-tuc:hover { background: #ddd; }
+        .btn-thanh-toan { background: #000; color: #fff; }
+        .btn-thanh-toan:hover { background: #e53935; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo"></div>
+    <div class="top-center">Vietnamese | Store Locator | Track Order | Help</div>
+</div>
+
+<header class="header">
+    <div class="logo"><a href="index.html" style="text-decoration: none; color: black; font-weight: bold;">SNEAKER</a></div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="sanpham.html">Sản Phẩm</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html">SALE</a></li>
+    </ul>
+    <div class="icons">
+        <a href="dangnhap.html" style="text-decoration: none; color: black;"><span>Sign In</span></a>
+        <a href="yeuthich.html" style="text-decoration: none; color: black;"><span>♡</span></a>
+        <a href="thanhtoan.html" style="text-decoration: none; color: black;"><span>🛒</span></a>
+        <span>🔍</span>
+    </div>
+</header>
+
+<div class="container-san-pham">
+    <div class="khung-hinh-anh">
+        <img id="anh-chinh" src="" alt="Hình ảnh sản phẩm">
+    </div>
+
+    <div class="thong-tin-san-pham">
+        <nav class="duong-dan" id="breadcrumb">TRANG CHỦ / SẢN PHẨM</nav>
+        <h1 class="ten-san-pham" id="ten-sp">ĐANG TẢI...</h1>
+        
+        <div class="gia-san-pham">
+            <span id="gia-sp" style="color: #e53935; font-size: 22px; font-weight: bold;">0 ₫</span>
+        </div>
+
+        <p class="mo-ta-ngan" id="mota-ngan"></p>
+        <hr class="duong-ke">
+
+        <div class="chon-kich-thuoc">
+            <div class="hang-tieu-de">
+                <span class="nhan">Kích thước</span>
+                <a href="#" class="huong-dan-size">Bảng size</a>
+            </div>
+            <select class="o-chon" id="chon-size" onchange="kiemTraSize()">
+                <option value="">Chọn size của bạn...</option>
+                <option value="36">Size 36</option>
+                <option value="37">Size 37</option>
+                <option value="38">Size 38</option>
+                <option value="39">Size 39</option>
+                <option value="40">Size 40</option>
+                <option value="41">Size 41</option>
+                <option value="42">Size 42</option>
+            </select>
+        </div>
+
+        <div class="hanh-dong-mua-hang">
+            <div class="chon-so-luong">
+                <label>Số lượng</label>
+                <select class="o-chon-so-luong" id="chon-so-luong">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
+            
+            <div class="nhom-nut">
+                <button class="nut-them-gio-hang" id="nut-gio-hang" onclick="themVaoGio()" disabled>THÊM VÀO GIỎ HÀNG</button>
+                <button class="nut-yeu-thich">❤</button>
+            </div>
+            <p id="thong-bao-size" style="color: red; font-size: 12px; margin-top: 5px;">* Vui lòng chọn size để đặt hàng</p>
+        </div>
+    </div>
+</div>
+
+<div class="khung-mo-ta-chi-tiet" style="max-width: 1200px; margin: 0 auto 60px auto; background: #fff; padding: 40px; border: 1px solid #eee;">
+    <h2 style="font-size: 20px; border-bottom: 2px solid #000; padding-bottom: 15px; margin-top: 0;">MÔ TẢ SẢN PHẨM</h2>
+    <div class="noi-dung-mo-ta">
+        <ul id="dac-diem-noi-bat" style="padding-left: 20px; color: #333; line-height: 1.8;"></ul>
+        <p id="bai-viet-chi-tiet" style="line-height: 1.8; color: #444; margin-top: 20px;"></p>
+    </div>
+</div>
+
+<footer class="footer"><div class="footer-duoi"><p>© 2026 SNEAKER. All rights reserved.</p></div></footer>
+
+<div id="modalGioHang" class="modal-nen">
+    <div class="modal-noi-dung">
+        <h2>✔ Thêm thành công!</h2>
+        <div class="modal-sp">
+            <img id="modal-anh" src="">
+            <div class="modal-sp-info">
+                <p><strong id="modal-ten"></strong></p>
+                <p>Size: <span id="modal-size-text"></span> | SL: <span id="modal-soluong"></span></p>
+                <p style="color: #e53935; font-weight: bold;" id="modal-gia"></p>
+            </div>
+        </div>
+        <div class="modal-nut">
+            <button class="btn-tiep-tuc" onclick="dongModal()">Tiếp tục mua sắm</button>
+            <button class="btn-thanh-toan" onclick="window.location.href='thanhtoan.html'">Đến Thanh Toán</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const khoDuLieu = {
+        // Dữ liệu chung
+        "vans-den": { ten: "Vans Old Skool Nam Đen", gia: "1.500.000₫", anh: "img/vans1.webp", dacDiem: ["Vải Canvas & Da lộn"], baiViet: "Mẫu giày kinh điển..." },
+        "chuck-70": { ten: "Converse Chuck 70 Cổ Cao", gia: "2.100.000₫", anh: "img/vans2.webp", dacDiem: ["Vải Canvas dày"], baiViet: "Phiên bản nâng cấp..." },
+        "vans-caro": { ten: "Vans Slip-On Caro", gia: "1.350.000₫", anh: "img/vans3.webp", dacDiem: ["Giày lười"], baiViet: "Tiện lợi..." },
+        "runstar-nu": { ten: "Converse Run Star Hike Nữ", gia: "2.200.000₫", anh: "img/women1.webp", dacDiem: ["Đế cao 5cm"], baiViet: "Hack dáng đỉnh cao..." },
+        // Dữ liệu 8 sản phẩm ngoài Index
+        "vans-classic": { ten: "Vans Old Skool Classic", gia: "1.480.000₫", anh: "img/vans1.webp", dacDiem: ["Cổ điển"], baiViet: "Hàng bán chạy nhất" },
+        "vans-auth-1": { ten: "Vans Authentic", gia: "1.305.000₫", anh: "img/vans2.webp", dacDiem: ["Canvas"], baiViet: "Phiên bản Authentic" },
+        "vans-auth-2": { ten: "Vans Authentic", gia: "1.305.000₫", anh: "img/vans3.webp", dacDiem: ["Canvas"], baiViet: "Phiên bản Authentic" },
+        "vans-auth-3": { ten: "Vans Authentic", gia: "1.305.000₫", anh: "img/vans4.webp", dacDiem: ["Canvas"], baiViet: "Phiên bản Authentic" },
+        "vans-auth-4": { ten: "Vans Authentic", gia: "1.305.000₫", anh: "img/vans5.webp", dacDiem: ["Canvas"], baiViet: "Phiên bản Authentic" },
+        "vans-auth-5": { ten: "Vans Authentic", gia: "1.305.000₫", anh: "img/vans6.webp", dacDiem: ["Canvas"], baiViet: "Phiên bản Authentic" },
+        "vans-auth-6": { ten: "Vans Authentic", gia: "1.305.000₫", anh: "img/vans7.jpg", dacDiem: ["Canvas"], baiViet: "Phiên bản Authentic" },
+        "vans-knu": { ten: "Vans Knu Skool", gia: "2.160.000₫", anh: "img/vans8.webp", dacDiem: ["Form to hầm hố"], baiViet: "Phong cách trượt ván thập niên 90" }
+    };
+
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const spId = urlParams.get('id');
+
+        if (spId && khoDuLieu[spId]) {
+            const sp = khoDuLieu[spId];
+            document.getElementById('anh-chinh').src = sp.anh;
+            document.getElementById('ten-sp').innerText = sp.ten;
+            document.getElementById('gia-sp').innerText = sp.gia;
+            
+            let danhSachLi = "";
+            sp.dacDiem.forEach(item => { danhSachLi += `<li>${item}</li>`; });
+            document.getElementById('dac-diem-noi-bat').innerHTML = danhSachLi;
+            document.getElementById('bai-viet-chi-tiet').innerText = sp.baiViet;
+        } else {
+            document.getElementById('ten-sp').innerText = "Sản phẩm không tồn tại!";
+        }
+    };
+
+    function kiemTraSize() {
+        const sizeBox = document.getElementById('chon-size').value;
+        const nutMua = document.getElementById('nut-gio-hang');
+        const thongBao = document.getElementById('thong-bao-size');
+        if (sizeBox !== "") {
+            nutMua.disabled = false; nutMua.style.backgroundColor = '#000'; nutMua.style.color = '#fff'; nutMua.style.cursor = 'pointer'; thongBao.style.display = 'none';
+        } else {
+            nutMua.disabled = true; nutMua.style.backgroundColor = '#e0e0e0'; nutMua.style.color = '#999'; nutMua.style.cursor = 'not-allowed'; thongBao.style.display = 'block';
+        }
+    }
+
+    function themVaoGio() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sp = khoDuLieu[urlParams.get('id')]; 
+        const size = document.getElementById('chon-size').value;
+        const soluong = document.getElementById('chon-so-luong').value;
+
+        // 1. LẤY GIỎ HÀNG CŨ LÊN (Nếu không có thì tạo mảng rỗng)
+        let gioHang = JSON.parse(localStorage.getItem('gioHangSneaker')) || [];
+
+        // 2. NHÉT MÓN MỚI VÀO MẢNG
+        gioHang.push({ ten: sp.ten, gia: sp.gia, anh: sp.anh, size: size, soLuong: soluong });
+
+        // 3. LƯU LẠI VÀO BỘ NHỚ
+        localStorage.setItem('gioHangSneaker', JSON.stringify(gioHang));
+
+        document.getElementById('modal-anh').src = sp.anh;
+        document.getElementById('modal-ten').innerText = sp.ten;
+        document.getElementById('modal-size-text').innerText = size;
+        document.getElementById('modal-soluong').innerText = soluong;
+        document.getElementById('modal-gia').innerText = sp.gia;
+        document.getElementById('modalGioHang').style.display = 'flex';
+    }
+
+    function dongModal() {
+        document.getElementById('modalGioHang').style.display = 'none';
+    }
+</script>
+</body>
+</html>

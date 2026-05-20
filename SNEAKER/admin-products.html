@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Sản Phẩm - SNEAKER Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-products.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="admin-logo">SNEAKER <span>ADMIN</span></div>
+        <ul class="nav-links">
+            <li><a href="admin.html">Trang Tổng Quan</a></li>
+            <li><a href="admin-orders.html">Quản Lý Đơn Hàng</a></li>
+            <li class="active"><a href="admin-products.html">Danh Sách Sản Phẩm</a></li>
+            <li><a href="admin-customers.html">Khách Hàng</a></li>
+            <li><a href="admin-reports.html">Báo Cáo Doanh Thu</a></li>
+            <li><a href="admin-settings.html">Cài Đặt</a></li>
+        </ul>
+        <div class="admin-logout"><a href="index.html">Đăng Xuất</a></div>
+    </div>
+
+    <div class="main-content">
+        <header class="admin-header">
+            <div class="header-title">
+                <h2>Danh Sách Sản Phẩm</h2>
+                <p>Quản lý thông tin, giá cả và số lượng tồn kho.</p>
+            </div>
+            <button class="btn-add-new">+ Thêm Sản Phẩm Mới</button>
+        </header>
+
+        <div class="filter-section">
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm tên giày, mã ID...">
+                <button class="btn-search">Tìm</button>
+            </div>
+            <div class="filter-options">
+                <select class="category-filter">
+                    <option value="all">Tất cả danh mục</option>
+                    <option value="men">Men</option>
+                    <option value="women">Women</option>
+                    <option value="sale">Sale</option>
+                </select>
+                <select class="stock-filter">
+                    <option value="all">Trạng thái kho</option>
+                    <option value="in">Còn hàng</option>
+                    <option value="low">Sắp hết</option>
+                    <option value="out">Hết hàng</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình Ảnh</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Danh Mục</th>
+                        <th>Giá Bán</th>
+                        <th>Tồn Kho</th>
+                        <th>Trạng Thái</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>#V001</strong></td>
+                        <td><div class="prod-thumb"><img src="img/vans1.webp" alt="Vans"></div></td>
+                        <td><strong>VANS OLD SKOOL CLASSIC</strong></td>
+                        <td>Men, Women</td>
+                        <td>1.480.000₫</td>
+                        <td>120</td>
+                        <td><span class="status status-in">Còn hàng</span></td>
+                        <td>
+                            <button class="icon-btn edit">Sửa</button>
+                            <button class="icon-btn delete">Xóa</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#V008</strong></td>
+                        <td><div class="prod-thumb"><img src="img/vans8.webp" alt="Vans"></div></td>
+                        <td><strong>VANS KNU SKOOL</strong></td>
+                        <td>Men</td>
+                        <td>2.160.000₫</td>
+                        <td><span style="color:red; font-weight:bold;">2</span></td>
+                        <td><span class="status status-low">Sắp hết</span></td>
+                        <td>
+                            <button class="icon-btn edit">Sửa</button>
+                            <button class="icon-btn delete">Xóa</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

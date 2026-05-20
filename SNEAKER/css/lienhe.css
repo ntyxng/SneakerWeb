@@ -1,0 +1,111 @@
+/* CONTACT STYLE */
+.contact-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.contact-header p {
+    color: #666;
+    margin-top: 10px;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+}
+
+/* Thông tin bên trái */
+.contact-info .info-item {
+    margin-bottom: 30px;
+}
+
+.contact-info h3 {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #ff3d00;
+}
+
+.contact-info p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.map {
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+/* Form bên phải */
+.contact-form {
+    background: #f9f9f9;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: #111;
+}
+
+.btn-send {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.btn-send:hover {
+    background: #ff3d00;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 61, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hàng Giảm Giá - SNEAKER</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prodcut.css"> 
+    <style>
+        .menu li a { text-decoration: none !important; color: black !important; font-size: 16px; }
+        .menu li a:hover { color: #e53935 !important; }
+        .danh-muc-header { max-width: 1200px; margin: 40px auto 20px auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .tieu-de-danh-muc { font-size: 28px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+        .thanh-cong-cu { display: flex; gap: 15px; }
+        .o-tim-kiem { padding: 10px 15px; border: 1px solid #ccc; width: 250px; font-size: 14px; outline: none; transition: 0.3s; }
+        .o-sap-xep { padding: 10px; border: 1px solid #ccc; font-size: 14px; cursor: pointer; outline: none; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo"></div>
+    <div class="top-center">Vietnamese | Store Locator | Track Order | Help</div>
+</div> 
+
+<header class="header">
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: black; font-weight: bold; font-size: 24px;">SNEAKER</a>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html" style="font-weight: bold; text-decoration: underline;">SALE</a></li>
+    </ul>
+    <div class="icons">
+        
+        <a href="yeuthich.html" style="text-decoration: none; color: black;"><span>♡</span></a>
+        <a href="thanhtoan.html" style="text-decoration: none; color: black;"><span>🛒</span></a>
+        <span>🔍</span>
+    </div>
+</header>
+
+<div class="danh-muc-header">
+    <h1 class="tieu-de-danh-muc" style="color: red;">🔥 ĐANG GIẢM GIÁ (SALE)</h1>
+    <div class="thanh-cong-cu">
+        <input type="text" id="searchInput" class="o-tim-kiem" placeholder="🔍 Nhập tên giày cần tìm..." onkeyup="timKiemSanPham()">
+        <select id="sortSelect" class="o-sap-xep" onchange="sapXepSanPham()">
+            <option value="mac-dinh">Sắp xếp: Mặc định</option>
+            <option value="gia-tang">Giá: Thấp đến Cao</option>
+            <option value="gia-giam">Giá: Cao xuống Thấp</option>
+        </select>
+    </div>
+</div>
+
+<section class="san-pham-container">
+    <div class="danh-sach-san-pham" id="productGrid">
+        
+        <div class="san-pham" data-name="Converse Chuck Taylor Đỏ" data-price="1000000">
+            <div class="product-card__badge" style="background: red;">-30%</div>
+            <a href="chitietsanpham.html?id=chuck-do" class="link-san-pham">
+                <img src="img/sale1.webp" alt="Converse Chuck Taylor Đỏ">
+                <h3 class="ten">Converse Chuck Taylor Đỏ</h3>
+            </a>
+            <p class="gia">
+                1.000.000₫ <span class="price-old">1.450.000₫</span>
+            </p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=chuck-do'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Vans Old Skool Xanh Navy" data-price="1200000">
+            <div class="product-card__badge" style="background: red;">-20%</div>
+            <a href="chitietsanpham.html?id=vans-navy" class="link-san-pham">
+                <img src="img/sale2.webp" alt="Vans Old Skool Xanh Navy">
+                <h3 class="ten">Vans Old Skool Xanh Navy</h3>
+            </a>
+            <p class="gia">
+                1.200.000₫ <span class="price-old">1.500.000₫</span>
+            </p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=vans-navy'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div id="noResult" class="khong-tim-thay">Không tìm thấy sản phẩm nào phù hợp.</div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-duoi"><p>© 2026 SNEAKER. All rights reserved.</p></div>
+</footer>
+
+<script>
+    function timKiemSanPham() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.querySelectorAll('.san-pham');
+        let hasResult = false;
+        cards.forEach(card => {
+            if(card.getAttribute('data-name').toLowerCase().includes(input)) { card.style.display = 'block'; hasResult = true; } 
+            else { card.style.display = 'none'; }
+        });
+        document.getElementById('noResult').style.display = hasResult ? 'none' : 'block';
+    }
+    function sapXepSanPham() {
+        let grid = document.getElementById('productGrid');
+        let cards = Array.from(document.querySelectorAll('.san-pham'));
+        let val = document.getElementById('sortSelect').value;
+        if (val === 'gia-tang') cards.sort((a, b) => parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
+        else if (val === 'gia-giam') cards.sort((a, b) => parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price')));
+        else location.reload(); 
+        cards.forEach(card => grid.appendChild(card));
+    }
+</script>
+</body>
+</html>

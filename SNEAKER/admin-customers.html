@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Khách Hàng - SNEAKER Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-customers.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="admin-logo">SNEAKER <span>ADMIN</span></div>
+        <ul class="nav-links">
+            <li><a href="admin.html">Trang Tổng Quan</a></li>
+            <li><a href="admin-orders.html">Quản Lý Đơn Hàng</a></li>
+            <li><a href="admin-products.html">Danh Sách Sản Phẩm</a></li>
+            <li class="active"><a href="admin-customers.html">Khách Hàng</a></li>
+            <li><a href="admin-reports.html">Báo Cáo Doanh Thu</a></li>
+            <li><a href="admin-settings.html">Cài Đặt</a></li>
+        </ul>
+        <div class="admin-logout"><a href="index.html">Đăng Xuất</a></div>
+    </div>
+
+    <div class="main-content">
+        <header class="admin-header">
+            <div class="header-title">
+                <h2>Khách Hàng</h2>
+                <p>Quản lý thông tin và lịch sử giao dịch của khách hàng.</p>
+            </div>
+        </header>
+
+        <div class="filter-section">
+            <div class="search-box">
+                <input type="text" placeholder="Tìm tên, email hoặc số điện thoại...">
+                <button class="btn-search">Tìm</button>
+            </div>
+            <div class="filter-options">
+                <select class="status-filter">
+                    <option value="all">Phân loại khách hàng</option>
+                    <option value="vip">Khách VIP</option>
+                    <option value="new">Khách mới</option>
+                    <option value="blocked">Đã chặn</option>
+                </select>
+                <button class="btn-export">Tải xuống CSV</button>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Khách Hàng</th>
+                        <th>Liên Hệ</th>
+                        <th>Đơn Đã Mua</th>
+                        <th>Tổng Chi Tiêu</th>
+                        <th>Trạng Thái</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="customer-info">
+                                <div class="avatar">LM</div>
+                                <div>
+                                    <strong>Lê Minh C</strong>
+                                    <span class="sub-text">Đăng ký: 12/01/2026</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>minhc@gmail.com<br><span class="sub-text">0901234567</span></td>
+                        <td><strong>15</strong> đơn</td>
+                        <td><strong style="color: #ff3d00;">25.500.000₫</strong></td>
+                        <td><span class="badge badge-vip">VIP</span></td>
+                        <td>
+                            <button class="btn-action btn-view">Hồ sơ</button>
+                            <button class="btn-action btn-danger">Chặn</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="customer-info">
+                                <div class="avatar" style="background:#e3f2fd; color:#1565c0;">NT</div>
+                                <div>
+                                    <strong>Nguyễn Thị D</strong>
+                                    <span class="sub-text">Đăng ký: 24/04/2026</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>thid@gmail.com<br><span class="sub-text">0912345678</span></td>
+                        <td><strong>1</strong> đơn</td>
+                        <td><strong>1.480.000₫</strong></td>
+                        <td><span class="badge badge-new">Mới</span></td>
+                        <td>
+                            <button class="btn-action btn-view">Hồ sơ</button>
+                            <button class="btn-action btn-danger">Chặn</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

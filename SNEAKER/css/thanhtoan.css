@@ -1,0 +1,365 @@
+/* RESET & CƠ BẢN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #111;
+}
+
+/* CONTAINER CHÍNH - BỐ CỤC 2 CỘT */
+.trang-thanh-toan-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    padding: 0 20px;
+}
+
+/* ==== CỘT TRÁI: THÔNG TIN GIAO HÀNG & THANH TOÁN ==== */
+.thong-tin-giao-hang {
+    flex: 1.5;
+    background: #fff;
+    padding: 35px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.tieu-de-form {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Form Nhập Liệu */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group-row .form-group {
+    flex: 1;
+}
+
+.thong-tin-giao-hang input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e1e1e1;
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s;
+    border-radius: 4px;
+}
+
+.thong-tin-giao-hang input:focus {
+    border-color: #000;
+    outline: none;
+    box-shadow: 0 0 0 1px #000;
+}
+
+/* PHẦN PHƯƠNG THỨC THANH TOÁN (MỚI) */
+.payment-methods-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 40px 0 20px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+    text-transform: uppercase;
+}
+
+.payment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-item {
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+}
+
+.payment-item:hover {
+    border-color: #999;
+}
+
+.payment-item.active {
+    border-color: #000;
+    background-color: #fafafa;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.payment-item input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    accent-color: #000;
+    cursor: pointer;
+}
+
+.payment-logo {
+    width: 42px;
+    height: 42px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.payment-info strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.payment-info span {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Màu sắc Brand cho các ví */
+.bg-momo { background: #A50064; color: #fff; font-size: 18px; }
+.bg-zalopay { background: #008FE5; color: #fff; font-size: 18px; }
+.bg-bank { background: #f0f0f0; border: 1px solid #ddd; }
+
+/* Nút Xác Nhận Giao Dịch */
+.nut-xac-nhan-dat-hang {
+    width: 100%;
+    padding: 20px;
+    background-color: #000;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+.nut-xac-nhan-dat-hang:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ==== CỘT PHẢI: TÓM TẮT ĐƠN HÀNG ==== */
+.khung-tom-tat-don-hang {
+    flex: 1;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 4px;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.tieu-de-don-hang {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.duong-ke-ngang {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+/* Phần Tình Tiền */
+.phan-tinh-tien {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.dong-tien {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.chu-nghieng {
+    font-style: italic;
+    color: #2e7d32; /* Màu xanh cho "Miễn phí" nhìn sẽ chuyên nghiệp hơn */
+    font-weight: 600;
+}
+
+.tong-ket-cuoi {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 15px;
+}
+
+.dong-tong-cong {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dong-tong-cong span:first-child {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.gia-tong-lon {
+    font-size: 22px;
+    font-weight: 900;
+    color: #e53935;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .trang-thanh-toan-container {
+        flex-direction: column-reverse;
+        gap: 30px;
+    }
+    .thong-tin-giao-hang, .khung-tom-tat-don-hang {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-group-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+/* =========================================
+   CSS CHUYÊN SÂU CHO POPUP QUÉT MÃ QR
+   ========================================= */
+
+/* Nền mờ bao phủ toàn màn hình */
+.modal-thanh-toan {
+    display: none; 
+    position: fixed; 
+    z-index: 10000; 
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.7); /* Làm tối nền để nổi bật bảng QR */
+    backdrop-filter: blur(5px); /* Làm mờ nhẹ hậu cảnh cho sang trọng */
+    align-items: center; 
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Khung nội dung trắng ở giữa */
+.modal-content {
+    background-color: #fff; 
+    padding: 30px; 
+    border-radius: 20px;
+    text-align: center; 
+    width: 90%; 
+    max-width: 420px; 
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: bounceIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Hiệu ứng hiện ra sinh động */
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Nút X đóng popup */
+.close-qr {
+    position: absolute; 
+    right: 20px; 
+    top: 15px; 
+    font-size: 24px; 
+    cursor: pointer; 
+    color: #999;
+    transition: 0.2s;
+}
+
+.close-qr:hover {
+    color: #000;
+}
+
+/* Tiêu đề trong Popup */
+#qr-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* Khung chứa ảnh QR */
+.qr-image-container {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    display: inline-block;
+    border: 1px solid #eee;
+}
+
+#qr-img {
+    width: 220px;
+    height: 220px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Nội dung chuyển khoản */
+.qr-note {
+    font-size: 14px;
+    color: #555;
+    background: #fff3e0;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #f57c00;
+}
+
+#qr-noidung {
+    color: #d32f2f;
+    font-weight: 800;
+}
+
+/* Nút hoàn tất */
+.btn-da-thanh-toan {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 16px;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-da-thanh-toan:hover {
+    background: #28a745; /* Đổi sang màu xanh lá khi hover để báo hiệu thành công */
+    transform: translateY(-2px);
+}

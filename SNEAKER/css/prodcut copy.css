@@ -1,0 +1,215 @@
+/* ==============================================
+   PRODCUT.CSS - CONSOLIDATED & REFINED 
+   Clean, Professional, Vans-style Aesthetic
+   ============================================== */
+
+/* BỐ CỤC CHUNG CHO CÁC TRANG CÓ SIDEBAR */
+.san-pham-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    padding: 0 20px;
+    gap: 30px;
+    align-items: flex-start; /* Giữ bo-loc không bị kéo dài unnaturally */
+}
+
+/* KHUNG BỘ LỌC BÊN TRÁI (SIDEBAR) */
+.bo-loc {
+    width: 250px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    height: fit-content;
+    flex-shrink: 0; /* Không cho sidebar bị co lại */
+}
+
+.muc-loc {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+.muc-loc:last-child {
+    border-bottom: none;
+}
+
+.muc-loc h4 {
+    margin: 0 0 15px;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+.muc-loc h4::after {
+    content: "-";
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.muc-loc label {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    color: #555;
+}
+.muc-loc label input {
+    margin-right: 10px;
+}
+
+/* STYLE MÀU SẮC TRÒN */
+.mau-sac {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.mau-sac span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mau-sac span:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+.den { background: black; }
+.xam { background: gray; }
+.xanh { background: blue; }
+.do { background: red; }
+
+/* STYLE SIZE LƯỚI 3 CỘT */
+.size {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+.size span {
+    border: 1px solid #ddd;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.size span:hover {
+    border-color: black;
+    background-color: #000;
+    color: white;
+}
+
+/* CỘT DANH SÁCH SẢN PHẨM BÊN PHẢI */
+.danh-sach-san-pham {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Giữ 4 cột, ô sẽ nhỏ lại */
+    gap: 20px; /* Giảm gap để trông gọn gàng hơn */
+}
+
+/* THẺ SẢN PHẨM (NÂNG CẤP ĐỂ GỌN ĐẸP) */
+.san-pham {
+    background: #fff;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    border-radius: 4px; /* bo góc nhẹ */
+    position: relative;
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng size ô */
+}
+
+/* HIỆU ỨNG HOVER CHUYÊN NGHIỆP */
+.san-pham:hover {
+    border-color: #eee;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* ẢNH SẢN PHẨM: FIX CHÍNH CHO VẤN ĐỀ "ẢNH QUÁ LỚN" */
+.san-pham img {
+    width: 100%;
+    height: 180px; /* Thiết lập chiều cao cố định để không bị phình to vertically */
+    object-fit: contain; /* Ảnh nằm gọn, không bị bóp méo, thêm whitespace nếu cần - Chuyên nghiệp hơn contain */
+    background-color: #fcfcfc; /* subtle background cho vùng whitespace */
+    margin-bottom: 12px;
+}
+
+/* BADGES (NEW, SALE...) */
+.product-card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: red;
+    color: white;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 2px;
+    z-index: 5;
+}
+.badge-new { background-color: black; }
+
+/* CHỮ TRÊN THẺ */
+.ten {
+    font-size: 13px; /* Giảm kích thước chữ tên */
+    font-weight: 500;
+    color: #333;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    height: 2.8em; /* Giới hạn chiều cao cho ~2 dòng chữ */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    
+    -webkit-box-orient: vertical;
+}
+
+.gia {
+    font-weight: bold;
+    font-size: 15px; /* Giảm kích thước chữ giá */
+    color: black;
+    margin-bottom: 15px;
+}
+
+/* GIÁ CŨ GẠCH NGANG (NẾU CÓ) */
+.price-old {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 13px;
+    font-weight: normal;
+    margin-left: 8px;
+}
+
+/* NÚT "THÊM VÀO GIỎ HÀNG" FULL WIDTH */
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    color: black;
+    border: 2px solid black;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    outline: none;
+}
+.btn-full:hover {
+    background-color: black;
+    color: white;
+}
+
+/* THÔNG BÁO KHI KHÔNG TÌM THẤY SẢN PHẨM */
+.khong-tim-thay {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #777;
+    display: none;
+}

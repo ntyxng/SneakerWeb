@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tin Tức - SNEAKER Magazine</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* CSS RIÊNG CHO TRANG TIN TỨC */
+        body { background-color: #fff; color: #111; margin: 0; }
+        .container-bai-viet { max-width: 850px; margin: 60px auto; padding: 0 25px; line-height: 1.8; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .header-bai-viet { text-align: center; margin-bottom: 50px; }
+        .header-bai-viet span { display: block; text-transform: uppercase; color: #e53935; font-weight: bold; font-size: 13px; letter-spacing: 3px; margin-bottom: 15px; }
+        .header-bai-viet h1 { font-size: 45px; margin: 10px 0; line-height: 1.1; text-transform: uppercase; font-weight: 900; letter-spacing: -1px; }
+        .anh-bia { width: 100%; height: auto; max-height: 550px; object-fit: cover; margin-bottom: 50px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .noi-dung-chi-tiet { font-size: 19px; color: #333; text-align: justify; }
+        .noi-dung-chi-tiet p { margin-bottom: 25px; }
+        .quote { font-style: italic; border-left: 5px solid #000; padding: 15px 0 15px 30px; margin: 45px 0; font-size: 26px; color: #000; background: #f9f9f9; font-family: Georgia, serif; }
+        .footer-bai-viet { margin-top: 80px; padding-top: 30px; border-top: 1px solid #eee; text-align: center; }
+        .btn-quay-lai { padding: 15px 35px; background: #000; color: #fff; border: none; cursor: pointer; text-transform: uppercase; font-weight: bold; transition: 0.3s; }
+        .btn-quay-lai:hover { background: #e53935; transform: translateY(-2px); }
+        @media (max-width: 768px) { .header-bai-viet h1 { font-size: 30px; } .noi-dung-chi-tiet { font-size: 17px; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: black; font-weight: bold; font-size: 24px;">SNEAKER</a>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html">SALE</a></li>
+    </ul>
+</header>
+
+<div class="container-bai-viet">
+    <div class="header-bai-viet">
+        <span id="txt-ngay">THÁNG 3, 2026</span>
+        <h1 id="txt-tieu-de">ĐANG TẢI BÀI VIẾT...</h1>
+    </div>
+
+    <img src="" id="img-bia" class="anh-bia">
+
+    <div class="noi-dung-chi-tiet" id="txt-noi-dung">
+        </div>
+
+    <div class="footer-bai-viet">
+        <button class="btn-quay-lai" onclick="window.location.href='index.html'">Quay lại trang chủ</button>
+    </div>
+</div>
+
+<footer class="footer" style="margin-top: 100px;">
+    <div class="footer-duoi">
+        <p>© 2026 SNEAKER. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    const dataTinTuc = {
+        "bai-1": {
+            tieuDe: "Vans & Forbes: Khi Văn Hóa Sát Mặt Đất Chinh Phục Đỉnh Cao Tài Chính Toàn Cầu",
+            ngay: "Năm 2000",
+            anh: "img/nd1.webp",
+            noiDung: `
+                <p>Năm 2000 đánh dấu một bước ngoặt chưa từng có trong lịch sử ngành thời trang thể thao. Tạp chí Forbes - "kinh thánh" của giới tài chính - đã chính thức vinh danh Vans trong danh sách <b>“Những công ty tầm trung xuất sắc nhất thế giới”</b>. Đây không chỉ là một cột mốc về doanh thu, mà là lời khẳng định rằng văn hóa đường phố đã thực sự trở thành một thế lực kinh tế không thể ngó lơ.</p>
+                
+                <h3>Sự trỗi dậy từ những bãi biển California</h3>
+                <p>Từ một xưởng giày nhỏ tại Anaheim, Vans đã kiên trì theo đuổi triết lý "Off The Wall" suốt hàng thập kỷ. Sự công nhận của giới tài chính năm 2000 chứng minh một thực tế: Những đôi giày đế bằng đơn giản dành cho dân trượt ván nay đã xuất hiện trong tủ đồ của mọi tầng lớp xã hội, từ giới nghệ sĩ đến những doanh nhân trẻ năng động.</p>
+
+                <div class="quote">"Thành công của Vans là minh chứng cho việc khi bạn đủ kiên trì với bản sắc của mình, cả thế giới sẽ phải chú ý."</div>
+                
+                <h3>Cú hích Vans Warped Tour</h3>
+                <p>Không dừng lại ở việc bán giày, Vans đã thực hiện một nước đi táo bạo nhất lịch sử thương hiệu khi thâu tóm toàn bộ quyền kiểm soát <i>Vans Warped Tour</i>. Bằng cách kết nối âm nhạc Punk Rock, thể thao mạo hiểm và thời trang, Vans đã tạo ra một "hệ sinh thái" văn hóa. Thay vì bỏ tiền cho quảng cáo truyền thống, họ đầu tư vào trải nghiệm thực tế của khách hàng, tạo nên một cộng đồng trung thành tuyệt đối mà bất kỳ tập đoàn lớn nào cũng phải khao khát.</p>
+                
+                <p>Kết thúc năm 2000, Vans không còn là một cái tên địa phương. Họ đã trở thành một biểu tượng toàn cầu của tinh thần tự do và khát khao khẳng định bản thân.</p>
+            `
+        },
+        "bai-2": {
+            tieuDe: "Vans Customs: Cuộc Cách Mạng 'Cá Nhân Hóa' Định Hình Lại Ngành Công Nghiệp Sneaker",
+            ngay: "Năm 2004",
+            anh: "img/nd2.webp",
+            noiDung: `
+                <p>Vào năm 2004, khi thế giới Internet vẫn còn sơ khai, Vans đã tạo nên một cú nổ lớn khi ra mắt nền tảng <b>Vans Customs</b> trực tuyến. Đây được xem là nỗ lực tiên phong trong việc xóa nhòa ranh giới giữa nhà sản xuất và người tiêu dùng, trao quyền thiết kế tối thượng vào tay khách hàng.</p>
+                
+                <h3>Khi khách hàng là nhà thiết kế chính</h3>
+                <p>Nền tảng này cho phép người dùng tự do "phù phép" trên những mẫu giày kinh điển như Slip-On, Era hay Old Skool. Với hơn hàng triệu tổ hợp màu sắc, chất liệu và hoa văn Checkerboard huyền thoại, mỗi đôi giày ra đời đều là một tác phẩm độc bản. Vans đã nhận ra rằng: Trong kỷ nguyên mới, con người không chỉ muốn mua một món đồ, họ muốn mua một câu chuyện do chính họ viết nên.</p>
+
+                <div class="quote">"Mỗi đôi giày Custom là một tuyên ngôn về bản ngã, nơi cái tôi cá nhân được đặt lên trên mọi xu hướng đại trà."</div>
+
+                <h3>Tầm ảnh hưởng sâu rộng đến tương lai</h3>
+                <p>Hệ thống Vans Customs năm 2004 đã đặt nền móng cho xu hướng "Mass Customization" mà chúng ta thấy ở NikeID hay các hãng thời trang cao cấp ngày nay. Nó không chỉ mang lại lợi nhuận khổng lồ mà còn giúp thương hiệu thu thập được thị hiếu thực tế của người dùng, từ đó điều chỉnh các bộ sưu tập tiếp theo một cách chính xác nhất.</p>
+                
+                <p>Đến nay, dịch vụ này vẫn là "vũ khí bí mật" giúp Vans duy trì vị thế dẫn đầu trong lòng những người yêu thích sự khác biệt và sáng tạo không giới hạn.</p>
+            `
+        },
+        "bai-3": {
+            tieuDe: "The Heart Of Youth Culture: 40 Năm Di Sản Và Kỷ Nguyên Của Những Huyền Thoại",
+            ngay: "Năm 2006",
+            anh: "img/nd3.jpg",
+            noiDung: `
+                <p>Năm 2006, Vans kỷ niệm sinh nhật lần thứ 40 - một hành trình đủ dài để biến một trào lưu thành một di sản văn hóa. Với chiến dịch <b>“The Heart of Youth Culture”</b>, thương hiệu đã tái khẳng định sứ mệnh: Luôn là nhịp đập trong trái tim của những người trẻ dám sống khác biệt.</p>
+                
+                <h3>Christian Hosoi - Sự trở lại của vị vua</h3>
+                <p>Điểm nhấn chói lọi nhất trong năm kỷ niệm chính là sự hợp tác với huyền thoại trượt ván Christian Hosoi. Phiên bản giới hạn <i>Hosoi Rising Sun Sk8-Hi</i> không chỉ là một đôi giày, nó là biểu tượng cho sự hồi sinh, tinh thần kiên cường và nghệ thuật đường phố thuần túy. Họa tiết mặt trời mọc trên nền giày cổ cao đã ngay lập tức trở thành món đồ săn đón hàng đầu của các Collector trên toàn thế giới.</p>
+
+                <div class="quote">"Di sản 40 năm của chúng tôi không nằm trong tủ kính, nó nằm ở từng vết xước trên ván trượt và từng dặm đường của tuổi trẻ."</div>
+
+                <h3>Vững bước vào thiên niên kỷ mới</h3>
+                <p>Kể từ cột mốc 2006, Vans đã thực sự thoát ly khỏi định kiến là một hãng giày "chỉ dành cho dân skate". Họ bắt đầu xuất hiện trên các sàn diễn High-fashion, bắt tay với các nhà thiết kế danh tiếng nhưng vẫn giữ trọn vẹn DNA bụi bặm và nổi loạn của mình. The Heart of Youth Culture không chỉ là một khẩu hiệu, đó là lời hứa của Vans dành cho những thế hệ tiếp theo: Dù thế giới có thay đổi, tinh thần Vans sẽ mãi luôn trẻ trung.</p>
+            `
+        }
+    };
+
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+
+        if (id && dataTinTuc[id]) {
+            const bai = dataTinTuc[id];
+            document.getElementById('txt-tieu-de').innerText = bai.tieuDe;
+            document.getElementById('txt-ngay').innerText = bai.ngay;
+            document.getElementById('img-bia').src = bai.anh;
+            document.getElementById('txt-noi-dung').innerHTML = bai.noiDung;
+            document.title = bai.tieuDe;
+        } else {
+            document.getElementById('txt-tieu-de').innerText = "Không tìm thấy bài viết!";
+        }
+    };
+</script>
+
+</body>
+</html>

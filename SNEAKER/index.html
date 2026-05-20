@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Chủ - SNEAKER</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .menu li a { text-decoration: none !important; color: black !important; font-size: 16px; }
+        .menu li a:hover { color: #e53935 !important; }
+        /* Thêm style để ẩn nút admin mặc định và làm đẹp tên user */
+        #admin-btn { display: none; }
+        #user-name-text { font-weight: bold; color: #e53935; margin-left: 5px; }
+        
+        /* Style nút đăng xuất đơn giản */
+        #logout-btn { 
+            display: none; 
+            margin-left: 10px; 
+            cursor: pointer; 
+            color: #666; 
+            font-size: 14px; 
+            text-decoration: underline; 
+        }
+        #logout-btn:hover { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo"></div>
+    <div class="top-center">Vietnamese | Store Locator | Track Order | Help</div>
+</div> 
+
+<header class="header">
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: black; font-weight: bold; font-size: 24px;">SNEAKER</a>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html">SALE</a></li>
+    </ul>
+    <div class="icons">
+        <a href="admin.html" id="admin-btn" style="text-decoration: none; color: black;"><span>👨‍💻</span></a>
+        
+        <div style="display: inline-flex; align-items: center;">
+            <a href="dangnhap.html" id="user-link" style="text-decoration: none; color: black;">
+                <span id="user-name-text">Sign In</span>
+            </a>
+            <span id="logout-btn" onclick="handleLogout()">[Đăng xuất]</span>
+        </div>
+
+        <a href="yeuthich.html" style="text-decoration: none; color: black;"><span>♡</span></a>
+        <a href="thanhtoan.html" style="text-decoration: none; color: black;"><span>🛒</span></a>
+        
+        <div class="search-container" style="display: inline-flex; align-items: center; position: relative;">
+            <input type="text" id="search-input" placeholder="Tìm kiếm...">
+            <span class="search-icon" onclick="toggleSearch()" style="cursor: pointer; margin-left: 5px;">🔍</span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>The Old Skool™</h1>
+        <p>Classics never go out of style</p>
+        <button onclick="window.location.href='product.html'">SHOP NOW</button>
+    </div>
+</section>
+
+<section class="best-seller">
+    <h2 class="best-seller__title">SẢN PHẨM NỔI BẬT</h2>
+
+    <div class="best-seller__list">
+        <div class="product-card">
+            <span class="product-card__badge">-10%</span>
+            <a href="chitietsanpham.html?id=vans-classic" style="text-decoration: none; color: black;">
+                <img src="./img/vans1.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS OLD SKOOL CLASSIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.480.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.650.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-classic'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">-20%</span>
+            <a href="chitietsanpham.html?id=vans-auth-1" style="text-decoration: none; color: black;">
+                <img src="./img/vans2.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS AUTHENTIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.305.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.450.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-auth-1'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">-20%</span>
+            <a href="chitietsanpham.html?id=vans-auth-2" style="text-decoration: none; color: black;">
+                <img src="./img/vans3.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS AUTHENTIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.305.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.450.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-auth-2'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">-20%</span>
+            <a href="chitietsanpham.html?id=vans-auth-3" style="text-decoration: none; color: black;">
+                <img src="./img/vans4.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS AUTHENTIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.305.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.450.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-auth-3'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">-20%</span>
+            <a href="chitietsanpham.html?id=vans-auth-4" style="text-decoration: none; color: black;">
+                <img src="./img/vans5.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS AUTHENTIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.305.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.450.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-auth-4'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">-20%</span>
+            <a href="chitietsanpham.html?id=vans-auth-5" style="text-decoration: none; color: black;">
+                <img src="./img/vans6.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS AUTHENTIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.305.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.450.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-auth-5'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">-20%</span>
+            <a href="chitietsanpham.html?id=vans-auth-6" style="text-decoration: none; color: black;">
+                <img src="./img/vans7.jpg" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS AUTHENTIC</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">1.305.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">1.450.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-auth-6'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-card__badge">New</span>
+            <a href="chitietsanpham.html?id=vans-knu" style="text-decoration: none; color: black;">
+                <img src="./img/vans8.webp" class="product-card__img">
+                <p class="product-card__name" style="font-weight: bold; margin-top: 10px;">VANS KNU SKOOL</p>
+            </a>
+            <p class="product-card__brand">VANS</p>
+            <div class="product-card__price" style="margin-top: 5px;">
+                <span class="price-new" style="color: red; font-weight: bold;">2.160.000₫</span>
+                <span class="price-old" style="text-decoration: line-through; color: gray;">2.400.000₫</span>
+            </div>
+            <button onclick="window.location.href='chitietsanpham.html?id=vans-knu'" class="btn-mua-hang">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+    </div>
+</section>
+
+<section class="banner-chinh">
+    <div class="lop-hieu-ung"></div>
+    <button class="nut-mua" onclick="window.location.href='product.html'">MUA NGAY</button>
+</section>
+
+<section class="banner">
+    <div class="banner-trai">
+        <img src="img/banner2.jpg" class="logo" style="width: 100px; margin-bottom: 20px;">
+        <h1>NEVER<br>MISS A BEAT</h1>
+        <p>Sign up with us today and be part of Converse mailing list.</p>
+        <button onclick="window.location.href='dangky.html'">Sign Up for Emails</button>
+    </div>
+    <div class="banner-phai">
+        <img src="img/banner2.jpg">
+    </div>
+</section>
+
+<section class="tin-tuc">
+    <h2 class="tieu-de-tin">TIN TỨC MỚI NHẤT</h2>
+    <div class="danh-sach-tin">
+        <div class="the-tin" onclick="window.location.href='tintuc.html?id=bai-1'" style="cursor: pointer;">
+            <img src="img/nd1.webp" class="anh-tin">
+            <div class="noi-dung-tin">
+                <p class="ngay-tin">Năm 2000</p>
+                <h3 class="ten-tin">Vans được công nhận bởi Forbes là “Công ty tầm trung tốt nhất năm 2000"</h3>
+                <p class="mo-ta-tin">Vans mua quyền kiểm soát của Vans Warped Tour, cuộc thi âm nhạc thể thao hàng đầu cả nước.</p>
+            </div>
+        </div>
+        <div class="the-tin" onclick="window.location.href='tintuc.html?id=bai-2'" style="cursor: pointer;">
+            <img src="img/nd2.webp" class="anh-tin">
+            <div class="noi-dung-tin">
+                <p class="ngay-tin">Năm 2004</p>
+                <h3 class="ten-tin">Vans ra mắt Vans Customs tại www.vans.com</h3>
+                <p class="mo-ta-tin">Cho phép các nhà thiết kế thời trang có thể tạo ra những sản phẩm Classic Slip-ons của riêng mình.</p>
+            </div>
+        </div>
+        <div class="the-tin" onclick="window.location.href='tintuc.html?id=bai-3'" style="cursor: pointer;">
+            <img src="img/nd3.jpg" class="anh-tin">
+            <div class="noi-dung-tin">
+                <p class="ngay-tin">Năm 2006</p>
+                <h3 class="ten-tin">Vans lập nên thương hiệu The Heart Of Youth Culture.</h3>
+                <p class="mo-ta-tin">Vans làm mới lại những đứa con của mình khi trở thành đối tác với nhà vô địch huyền thoại.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 class="footer-heading">ĐỪNG BỎ LỠ</h4>
+                <p class="footer-subtext">Nhận thông tin sản phẩm mới và ưu đãi độc quyền qua email.</p>
+                <div class="footer-subscribe">
+                    <input type="email" placeholder="Nhập địa chỉ email của bạn...">
+                    <button type="button">→</button>
+                </div>
+                <p class="footer-policy">Bằng cách đăng ký, bạn đồng ý với <u>điều khoản & chính sách</u> của SNEAKER.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">HỆ THỐNG CỬA HÀNG</h4>
+                <ul class="footer-links">
+                    <li>Tìm cửa hàng gần nhất</li>
+                    <li>Hệ thống đại lý</li>
+                </ul>
+                <h4 class="footer-heading" style="margin-top: 25px;">THEO DÕI</h4>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">ig</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">HỖ TRỢ</h4>
+                <ul class="footer-links">
+                    <li>Liên hệ</li>
+                    <li>Trạng thái đơn</li>
+                    <li>Câu hỏi thường gặp</li>
+                    <li>Hướng dẫn size</li>
+                    <li>Chính sách đổi trả</li>
+                    <li>Thanh toán</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">VỀ CHÚNG TÔI</h4>
+                <ul class="footer-links">
+                    <li>Giới thiệu</li>
+                    <li>Điều khoản</li>
+                    <li>Chính sách bảo mật</li>
+                    <li>Tuyển dụng</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>© 2026 SNEAKER VIETNAM. All rights reserved.</p>
+            <div class="footer-extra-links">
+                <span>Quyền riêng tư</span>
+                <span>Cài đặt Cookie</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="floating-contact">
+    <a href="#" class="contact-icon fb" title="Facebook">fb</a>
+    <a href="#" class="contact-icon zalo" title="Zalo">Zalo</a>
+    <a href="tel:0123456789" class="contact-icon phone" title="Gọi ngay">📞</a>
+</div>
+
+<script>
+    // PHẦN XỬ LÝ PHÂN QUYỀN, HIỆN TÊN VÀ ĐĂNG XUẤT
+    document.addEventListener("DOMContentLoaded", function() {
+        const userRole = sessionStorage.getItem('userRole');
+        const hoTen = sessionStorage.getItem('userName'); 
+        
+        const adminBtn = document.getElementById('admin-btn');
+        const userNameText = document.getElementById('user-name-text');
+        const userLink = document.getElementById('user-link');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // 1. Hiển thị tên người dùng và hiện nút đăng xuất nếu đã đăng nhập
+        if (hoTen) {
+            userNameText.innerText = "Chào, " + hoTen;
+            userLink.href = "#"; 
+            logoutBtn.style.display = "inline"; // Hiện nút đăng xuất
+        }
+
+        // 2. Chỉ hiện icon admin nếu là Admin
+        if (adminBtn) {
+            if (userRole === 'Admin') {
+                adminBtn.style.display = 'inline-block';
+            } else {
+                adminBtn.style.display = 'none';
+            }
+        }
+    });
+
+    // Hàm đăng xuất
+    function handleLogout() {
+        sessionStorage.clear(); // Xóa dữ liệu đăng nhập
+        window.location.href = "dangnhap.html"; // Quay về trang đăng nhập
+    }
+
+    // Hàm thực hiện tìm kiếm
+    function toggleSearch() {
+        const input = document.getElementById('search-input');
+        input.classList.toggle('active');
+        if (input.classList.contains('active')) {
+            input.focus();
+        } else if (input.value.trim() !== "") {
+            window.location.href = `product.html?search=${encodeURIComponent(input.value)}`;
+        }
+    }
+    // Enter để tìm kiếm
+    document.getElementById('search-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            window.location.href = `product.html?search=${encodeURIComponent(this.value)}`;
+        }
+    });
+</script>
+
+</body>
+</html>

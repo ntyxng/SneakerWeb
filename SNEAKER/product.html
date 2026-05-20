@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tất Cả Sản Phẩm - SNEAKER</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prodcut.css"> 
+    <style>
+        .menu li a { text-decoration: none !important; color: black !important; font-size: 16px; }
+        .menu li a:hover { color: #e53935 !important; }
+        
+        /* Bố cục header thanh công cụ giống các trang kia */
+        .danh-muc-header { max-width: 1200px; margin: 40px auto 20px auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .tieu-de-danh-muc { font-size: 28px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+        .thanh-cong-cu { display: flex; gap: 15px; }
+        .o-tim-kiem { padding: 10px 15px; border: 1px solid #ccc; width: 250px; font-size: 14px; outline: none; transition: 0.3s; }
+        .o-sap-xep { padding: 10px; border: 1px solid #ccc; font-size: 14px; cursor: pointer; outline: none; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo"></div>
+    <div class="top-center">Vietnamese | Store Locator | Track Order | Help</div>
+</div> 
+
+<header class="header">
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: black; font-weight: bold; font-size: 24px;">SNEAKER</a>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="product.html" style="font-weight: bold; text-decoration: underline;">Sản Phẩm</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html">SALE</a></li>
+    </ul>
+    <div class="icons">
+        
+        <a href="yeuthich.html" style="text-decoration: none; color: black;"><span>♡</span></a>
+        <a href="thanhtoan.html" style="text-decoration: none; color: black;"><span>🛒</span></a>
+        <span>🔍</span>
+    </div>
+</header>
+
+<div class="danh-muc-header">
+    <h1 class="tieu-de-danh-muc">TẤT CẢ SẢN PHẨM</h1>
+    <div class="thanh-cong-cu">
+        <input type="text" id="searchInput" class="o-tim-kiem" placeholder="🔍 Nhập tên giày cần tìm..." onkeyup="timKiemSanPham()">
+        <select id="sortSelect" class="o-sap-xep" onchange="sapXepSanPham()">
+            <option value="mac-dinh">Sắp xếp: Mặc định</option>
+            <option value="gia-tang">Giá: Thấp đến Cao</option>
+            <option value="gia-giam">Giá: Cao xuống Thấp</option>
+        </select>
+    </div>
+</div>
+
+<section class="san-pham-container">
+
+    <aside class="bo-loc">
+        <div class="muc-loc">
+            <h4>GIỚI TÍNH</h4>
+            <label><input type="checkbox"> Unisex</label>
+            <label><input type="checkbox"> Nam</label>
+            <label><input type="checkbox"> Nữ</label>
+        </div>
+
+        <div class="muc-loc">
+            <h4>LOẠI GIÀY</h4>
+            <label><input type="checkbox"> Classic</label>
+            <label><input type="checkbox"> Chuck 70</label>
+            <label><input type="checkbox"> Slip-on</label>
+        </div>
+
+        <div class="muc-loc">
+            <h4>MÀU SẮC</h4>
+            <div class="mau-sac">
+                <span class="den" title="Đen"></span>
+                <span class="xam" title="Xám"></span>
+                <span class="xanh" title="Xanh"></span>
+                <span class="do" title="Đỏ"></span>
+            </div>
+        </div>
+
+        <div class="muc-loc">
+            <h4>SIZE</h4>
+            <div class="size">
+                <span>36</span><span>37</span><span>38</span>
+                <span>39</span><span>40</span><span>41</span>
+                <span>42</span><span>43</span><span>44</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="danh-sach-san-pham" id="productGrid">
+        
+        <div class="san-pham" data-name="Vans Old Skool Nam Đen" data-price="1500000">
+            <div class="badge-new">NEW</div>
+            <a href="chitietsanpham.html?id=vans-den" class="link-san-pham">
+                <img src="img/vans1.webp" alt="Vans Old Skool Nam Đen">
+                <h3 class="ten">Vans Old Skool Nam Đen</h3>
+            </a>
+            <p class="gia">1.500.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=vans-den'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Converse Chuck 70 Cổ Cao" data-price="2100000">
+            <a href="chitietsanpham.html?id=chuck-70" class="link-san-pham">
+                <img src="img/vans2.webp" alt="Converse Chuck 70 Cổ Cao">
+                <h3 class="ten">Converse Chuck 70 Cổ Cao</h3>
+            </a>
+            <p class="gia">2.100.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=chuck-70'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Vans Slip-On Caro" data-price="1350000">
+            <div class="product-card__badge">-10%</div>
+            <a href="chitietsanpham.html?id=vans-caro" class="link-san-pham">
+                <img src="img/vans3.webp" alt="Vans Slip-On Caro">
+                <h3 class="ten">Vans Slip-On Caro</h3>
+            </a>
+            <p class="gia">1.350.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=vans-caro'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Converse Run Star Hike Nữ" data-price="2200000">
+            <div class="product-card__badge" style="background-color: black;">HOT</div>
+            <a href="chitietsanpham.html?id=runstar-nu" class="link-san-pham">
+                <img src="img/vans1.webp" alt="Converse Run Star Nữ">
+                <h3 class="ten">Converse Run Star Nữ</h3>
+            </a>
+            <p class="gia">2.200.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=runstar-nu'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Converse Chuck Taylor Đỏ" data-price="1000000">
+            <div class="product-card__badge" style="background: red;">-30%</div>
+            <a href="chitietsanpham.html?id=chuck-do" class="link-san-pham">
+                <img src="img/vans1.webp" alt="Converse Chuck Đỏ">
+                <h3 class="ten">Converse Chuck Đỏ</h3>
+            </a>
+            <p class="gia">1.000.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=chuck-do'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Vans Old Skool Xanh Navy" data-price="1200000">
+            <div class="product-card__badge" style="background: red;">-20%</div>
+            <a href="chitietsanpham.html?id=vans-navy" class="link-san-pham">
+                <img src="img/vans1.webp" alt="Vans Old Skool Xanh Navy">
+                <h3 class="ten">Vans Old Skool Xanh Navy</h3>
+            </a>
+            <p class="gia">1.200.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=vans-navy'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Vans Authentic" data-price="1305000">
+            <a href="chitietsanpham.html?id=vans-auth-1" class="link-san-pham">
+                <img src="img/vans6.webp" alt="Vans Authentic">
+                <h3 class="ten">Vans Authentic</h3>
+            </a>
+            <p class="gia">1.305.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=vans-auth-1'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div class="san-pham" data-name="Vans Knu Skool" data-price="2160000">
+            <a href="chitietsanpham.html?id=vans-knu" class="link-san-pham">
+                <img src="img/vans8.webp" alt="Vans Knu Skool">
+                <h3 class="ten">Vans Knu Skool</h3>
+            </a>
+            <p class="gia">2.160.000₫</p>
+            <button class="btn-full" onclick="window.location.href='chitietsanpham.html?id=vans-knu'">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+
+        <div id="noResult" class="khong-tim-thay">Không tìm thấy sản phẩm nào phù hợp.</div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-duoi">
+        <p>© 2026 SNEAKER. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function timKiemSanPham() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.querySelectorAll('.san-pham'); // Class thẻ ở trang này là .san-pham
+        let hasResult = false;
+        cards.forEach(card => {
+            if(card.getAttribute('data-name').toLowerCase().includes(input)) { card.style.display = 'block'; hasResult = true; } 
+            else { card.style.display = 'none'; }
+        });
+        document.getElementById('noResult').style.display = hasResult ? 'none' : 'block';
+    }
+    function sapXepSanPham() {
+        let grid = document.getElementById('productGrid');
+        let cards = Array.from(document.querySelectorAll('.san-pham')); // Class thẻ ở trang này là .san-pham
+        let val = document.getElementById('sortSelect').value;
+        if (val === 'gia-tang') cards.sort((a, b) => parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
+        else if (val === 'gia-giam') cards.sort((a, b) => parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price')));
+        else location.reload(); 
+        cards.forEach(card => grid.appendChild(card));
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh Toán - SNEAKER</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/thanhtoan.css">
+    <style>
+        /* CSS cho các nút tương tác mới */
+        .btn-xoa { background: none; border: none; color: #ccc; cursor: pointer; font-size: 20px; transition: 0.2s; padding: 0 5px; }
+        .btn-xoa:hover { color: #ff4d4d; }
+
+        .thao-tac-sl { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .btn-sl { width: 25px; height: 25px; border: 1px solid #ddd; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; border-radius: 3px; }
+        .btn-sl:hover { background: #000; color: #fff; border-color: #000; }
+        
+        .chon-size-nhanh { padding: 3px; border: 1px solid #ddd; font-size: 12px; outline: none; border-radius: 3px; cursor: pointer; }
+        .chon-size-nhanh:focus { border-color: #000; }
+
+        .gia-nho { color: #e53935; font-weight: bold; font-size: 14px; margin-top: 5px; display: block; }
+
+        /* CSS BỔ SUNG CHO PHƯƠNG THỨC THANH TOÁN ONLINE */
+        .payment-methods-title { font-size: 20px; font-weight: bold; margin: 30px 0 20px; padding-top: 20px; border-top: 1px solid #eee; }
+        .payment-list { display: flex; flex-direction: column; gap: 12px; }
+        .payment-item { 
+            display: flex; align-items: center; padding: 15px; border: 1px solid #ddd; 
+            border-radius: 8px; cursor: pointer; transition: 0.3s; background: #fff;
+        }
+        .payment-item:hover { border-color: #000; background: #fafafa; }
+        .payment-item.active { border-color: #000; background: #f9f9f9; box-shadow: 0 0 0 1px #000; }
+        .payment-item input { margin-right: 15px; accent-color: #000; width: 18px; height: 18px; }
+        .payment-logo { width: 35px; height: 35px; margin-right: 15px; display: flex; align-items: center; justify-content: center; font-size: 20px; border-radius: 5px; }
+        .payment-info strong { display: block; font-size: 14px; }
+        .payment-info span { font-size: 12px; color: #777; }
+        
+        .bg-momo { background: #A50064; color: white; font-weight: bold; }
+        .bg-zalopay { background: #008FE5; color: white; font-weight: bold; }
+        .bg-bank { background: #eee; }
+
+        /* CSS CHO POPUP QR */
+        .modal-thanh-toan {
+            display: none; position: fixed; z-index: 10000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.8);
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background-color: #fff; padding: 30px; border-radius: 15px;
+            text-align: center; width: 90%; max-width: 400px; position: relative;
+        }
+        .close-qr { position: absolute; right: 20px; top: 10px; font-size: 28px; cursor: pointer; color: #aaa; }
+        .qr-image-container { margin: 20px 0; padding: 10px; border: 1px solid #eee; }
+        #qr-img { width: 250px; height: 250px; object-fit: contain; }
+        .btn-da-thanh-toan {
+            background: #28a745; color: #fff; border: none; padding: 12px 25px;
+            font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo"><a href="index.html" style="text-decoration: none; color: black; font-weight: bold; font-size: 24px;">SNEAKER</a></div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html">SALE</a></li>
+    </ul>
+    <div class="icons">
+    
+        <a href="thanhtoan.html" style="text-decoration: none; color: black;"><span>🛒</span></a>
+    </div>
+</header>
+
+<div class="trang-thanh-toan-container">
+    <div class="thong-tin-giao-hang">
+        <h2 class="tieu-de-form">Thông tin giao hàng</h2>
+        <form onsubmit="datHangThanhCong(event)">
+            <div class="form-group"><input type="text" placeholder="Họ và tên" required></div>
+            <div class="form-group-row">
+                <div class="form-group"><input type="email" placeholder="Email" required></div>
+                <div class="form-group"><input type="tel" placeholder="Số điện thoại" required></div>
+            </div>
+            <div class="form-group"><input type="text" placeholder="Địa chỉ nhận hàng" required></div>
+
+            <h3 class="payment-methods-title">Phương thức thanh toán</h3>
+            <div class="payment-list">
+                <label class="payment-item active">
+                    <input type="radio" name="payment_method" value="cod" checked onclick="selectPayment(this)">
+                    <div class="payment-logo">🚚</div>
+                    <div class="payment-info">
+                        <strong>Thanh toán khi nhận hàng (COD)</strong>
+                        <span>Bạn thanh toán bằng tiền mặt khi nhận giày.</span>
+                    </div>
+                </label>
+
+                <label class="payment-item">
+                    <input type="radio" name="payment_method" value="momo" onclick="selectPayment(this)">
+                    <div class="payment-logo bg-momo">M</div>
+                    <div class="payment-info">
+                        <strong>Ví điện tử MoMo</strong>
+                        <span>Thanh toán nhanh qua ứng dụng MoMo.</span>
+                    </div>
+                </label>
+
+                <label class="payment-item">
+                    <input type="radio" name="payment_method" value="zalopay" onclick="selectPayment(this)">
+                    <div class="payment-logo bg-zalopay">Z</div>
+                    <div class="payment-info">
+                        <strong>Ví điện tử ZaloPay</strong>
+                        <span>Thanh toán an toàn qua ZaloPay.</span>
+                    </div>
+                </label>
+
+                <label class="payment-item">
+                    <input type="radio" name="payment_method" value="bank" onclick="selectPayment(this)">
+                    <div class="payment-logo bg-bank">💳</div>
+                    <div class="payment-info">
+                        <strong>Chuyển khoản Ngân hàng</strong>
+                        <span>Quét mã QR qua ứng dụng ngân hàng (VietQR).</span>
+                    </div>
+                </label>
+            </div>
+
+            <button type="submit" class="nut-xac-nhan-dat-hang" id="btn-submit" style="margin-top: 30px;">XÁC NHẬN ĐẶT HÀNG</button>
+        </form>
+    </div>
+
+    <div class="khung-tom-tat-don-hang">
+        <h2 class="tieu-de-don-hang">Tóm tắt đơn hàng</h2>
+        <hr class="duong-ke-ngang">
+        <div id="danh-sach-don-hang"></div>
+        <div class="phan-tinh-tien" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+            <div class="dong-tien"><span>Tạm tính</span><span id="tt-gia">0₫</span></div>
+            <div class="dong-tien"><span>Phí vận chuyển</span><span class="chu-nghieng">Miễn phí</span></div>
+        </div>
+        <div class="tong-ket-cuoi">
+            <div class="dong-tong-cong"><span>Tổng cộng</span><span class="gia-tong-lon" id="tt-tongcong">0₫</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="qr-modal" class="modal-thanh-toan">
+    <div class="modal-content">
+        <span class="close-qr" onclick="dongQR()">&times;</span>
+        <h2 id="qr-title">Quét mã để thanh toán</h2>
+        <p>Tổng tiền: <span id="qr-amount" style="color:red; font-weight:bold;">0₫</span></p>
+        <div class="qr-image-container">
+            <img id="qr-img" src="" alt="Mã QR Thanh toán">
+        </div>
+        <p class="qr-note">Nội dung chuyển khoản: <strong id="qr-noidung">THANHTOAN SNEAKER</strong></p>
+        <button class="btn-da-thanh-toan" onclick="finishOrder()">TÔI ĐÃ THANH TOÁN</button>
+    </div>
+</div>
+
+<script>
+    const sizes = [36, 37, 38, 39, 40, 41, 42, 43, 44];
+
+    function hienThiGioHang() {
+        let gioHang = JSON.parse(localStorage.getItem('gioHangSneaker')) || [];
+        let container = document.getElementById('danh-sach-don-hang');
+        let tongTien = 0;
+
+        if (gioHang.length > 0) {
+            let html = '';
+            gioHang.forEach((sp, index) => {
+                let giaSo = parseInt(sp.gia.replace(/\./g, '').replace('₫', ''));
+                tongTien += (giaSo * parseInt(sp.soLuong));
+                let sizeOptions = sizes.map(s => `<option value="${s}" ${sp.size == s ? 'selected' : ''}>Size ${s}</option>`).join('');
+
+                html += `
+                <div class="vat-pham-don-hang" style="display:flex; align-items:flex-start; gap:15px; margin-bottom:15px; padding-bottom:15px; border-bottom:1px dashed #eee;">
+                    <div class="anh-san-pham-nho" style="width:70px;"><img src="${sp.anh}" style="width:100%;"></div>
+                    <div class="thong-tin-chi-tiet" style="flex-grow:1;">
+                        <h3 style="margin:0; font-size:14px; text-transform:uppercase;">${sp.ten}</h3>
+                        <div style="margin-top:5px;">
+                            <select class="chon-size-nhanh" onchange="doiSize(${index}, this.value)">
+                                ${sizeOptions}
+                            </select>
+                        </div>
+                        <div class="thao-tac-sl">
+                            <button class="btn-sl" onclick="doiSoLuong(${index}, -1)">-</button>
+                            <span style="font-weight:bold; min-width:20px; text-align:center;">${sp.soLuong}</span>
+                            <button class="btn-sl" onclick="doiSoLuong(${index}, 1)">+</button>
+                        </div>
+                        <span class="gia-nho">${sp.gia}</span>
+                    </div>
+                    <button class="btn-xoa" onclick="xoaSanPham(${index})">×</button>
+                </div>`;
+            });
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = "<p style='color: #777; text-align:center; padding: 20px;'>Giỏ hàng đang trống!</p>";
+        }
+
+        document.getElementById('tt-gia').innerText = tongTien.toLocaleString('vi-VN') + '₫';
+        document.getElementById('tt-tongcong').innerText = tongTien.toLocaleString('vi-VN') + '₫';
+    }
+
+    function selectPayment(input) {
+        document.querySelectorAll('.payment-item').forEach(item => item.classList.remove('active'));
+        input.parentElement.classList.add('active');
+        const btn = document.getElementById('btn-submit');
+        btn.innerText = (input.value !== 'cod') ? "THANH TOÁN NGAY" : "XÁC NHẬN ĐẶT HÀNG";
+    }
+
+    function doiSoLuong(index, change) {
+        let gioHang = JSON.parse(localStorage.getItem('gioHangSneaker'));
+        let slMoi = parseInt(gioHang[index].soLuong) + change;
+        if (slMoi >= 1) {
+            gioHang[index].soLuong = slMoi;
+            localStorage.setItem('gioHangSneaker', JSON.stringify(gioHang));
+            hienThiGioHang();
+        }
+    }
+
+    function doiSize(index, sizeMoi) {
+        let gioHang = JSON.parse(localStorage.getItem('gioHangSneaker'));
+        gioHang[index].size = sizeMoi;
+        localStorage.setItem('gioHangSneaker', JSON.stringify(gioHang));
+    }
+
+    function xoaSanPham(index) {
+        let gioHang = JSON.parse(localStorage.getItem('gioHangSneaker'));
+        gioHang.splice(index, 1);
+        localStorage.setItem('gioHangSneaker', JSON.stringify(gioHang));
+        hienThiGioHang();
+    }
+
+    // HÀM XỬ LÝ QR VÀ ĐẶT HÀNG
+    function datHangThanhCong(e) {
+        e.preventDefault();
+        let gioHang = JSON.parse(localStorage.getItem('gioHangSneaker')) || [];
+        if(gioHang.length === 0) return alert("Giỏ hàng trống!");
+
+        // Tính tổng tiền thật từ giỏ hàng
+        let tongTien = 0;
+        gioHang.forEach(sp => {
+            let giaSo = parseInt(sp.gia.replace(/\./g, '').replace('₫', ''));
+            tongTien += (giaSo * parseInt(sp.soLuong));
+        });
+
+        let method = document.querySelector('input[name="payment_method"]:checked').value;
+        const modal = document.getElementById('qr-modal');
+        
+        if(method === 'cod') {
+            alert('Đặt hàng thành công! Đơn hàng sẽ giao đến bạn sớm nhất.');
+            finishOrder();
+        } else {
+            // Hiển thị Popup QR
+            const qrImg = document.getElementById('qr-img');
+            const qrAmount = document.getElementById('qr-amount');
+            const qrTitle = document.getElementById('qr-title');
+            const maDonHang = "SNEAKER" + Math.floor(Math.random() * 100000);
+            
+            qrAmount.innerText = tongTien.toLocaleString('vi-VN') + '₫';
+            document.getElementById('qr-noidung').innerText = maDonHang;
+
+            let qrUrl = "";
+            if (method === 'bank') {
+                qrTitle.innerText = "CHUYỂN KHOẢN NGÂN HÀNG";
+                // Tạo link VietQR (Bạn hãy thay số tài khoản MB của bạn vào đây)
+                qrUrl = `https://img.vietqr.io/image/mbbank-09xxxxxxxx-compact2.png?amount=${tongTien}&addInfo=${maDonHang}&accountName=NGUYEN VAN LINH`;
+            } else if (method === 'momo') {
+                qrTitle.innerText = "THANH TOÁN MOMO";
+                qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://nhantien.momo.vn/09xxxxxxxx/${tongTien}`;
+            } else if (method === 'zalopay') {
+                qrTitle.innerText = "THANH TOÁN ZALOPAY";
+                qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=zalopay-payment-link`;
+            }
+
+            qrImg.src = qrUrl;
+            modal.style.display = "flex";
+        }
+    }
+
+    function dongQR() { document.getElementById('qr-modal').style.display = "none"; }
+
+    function finishOrder() {
+        alert('Cảm ơn bạn! Đơn hàng đang được hệ thống xác nhận.');
+        localStorage.removeItem('gioHangSneaker');
+        window.location.href = 'index.html';
+    }
+
+    window.onload = hienThiGioHang;
+</script>
+</body>
+</html>

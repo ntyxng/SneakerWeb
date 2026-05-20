@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Trị - SNEAKER Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="admin-logo">SNEAKER <span>ADMIN</span></div>
+        <ul class="nav-links">
+            <li class="active"><a href="#dashboard">Trang Tổng Quan</a></li>
+            <li><a href="admin-orders.html">Quản Lý Đơn Hàng</a></li>
+            <li><a href="admin-products.html">Danh Sách Sản Phẩm</a></li>
+            <li><a href="admin-customers.html">Khách Hàng</a></li>
+            <li><a href="admin-reports.html">Báo Cáo Doanh Thu</a></li>
+            <li><a href="admin-settings.html">Cài Đặt</a></li>
+        </ul>
+        <div class="admin-logout">
+            <a href="index.html">Đăng Xuất</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="admin-header">
+            <div class="header-left">
+                <h2>Trang Tổng Quan</h2>
+                <p>Chào mừng trở lại, đây là những gì đang diễn ra hôm nay.</p>
+            </div>
+            <div class="user-info">
+                <div class="notifications">🔔<span class="badge">3</span></div>
+                <div class="profile">
+                    <span>Chào, <strong>Quản trị viên</strong></span>
+                    <div class="avatar-circle">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon income">💰</div>
+                <div class="stat-data">
+                    <p>Tổng Doanh Thu</p>
+                    <h3>12.400.000₫</h3>
+                    <span class="up">+12.5%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orders">📦</div>
+                <div class="stat-data">
+                    <p>Đơn Hàng Mới</p>
+                    <h3>48</h3>
+                    <span class="wait">Chờ xử lý</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stock">👟</div>
+                <div class="stat-data">
+                    <p>Sản Phẩm Trong Kho</p>
+                    <h3>1,240</h3>
+                    <span>Sản phẩm</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon users">👥</div>
+                <div class="stat-data">
+                    <p>Khách Hàng Mới</p>
+                    <h3>156</h3>
+                    <span class="up">+5.2%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-grid-layout">
+            <div class="content-box">
+                <div class="box-header">
+                    <h3>Đơn hàng mới nhất</h3>
+                    <a href="#" class="view-all">Xem tất cả</a>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#DH9402</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>25/04/2026</td>
+                            <td>1.480.000₫</td>
+                            <td><span class="tag tag-success">Đã giao</span></td>
+                        </tr>
+                        <tr>
+                            <td>#DH9403</td>
+                            <td>Trần Thị B</td>
+                            <td>24/04/2026</td>
+                            <td>2.610.000₫</td>
+                            <td><span class="tag tag-warning">Đang xử lý</span></td>
+                        </tr>
+                        <tr>
+                            <td>#DH9404</td>
+                            <td>Lê Minh C</td>
+                            <td>24/04/2026</td>
+                            <td>1.305.000₫</td>
+                            <td><span class="tag tag-danger">Đã hủy</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-box">
+                <div class="box-header">
+                    <h3>Hàng tồn kho thấp</h3>
+                </div>
+                <div class="inventory-list">
+                    <div class="inv-item">
+                        <img src="img/vans8.webp" alt="sneaker">
+                        <div class="inv-info">
+                            <h4>VANS KNU SKOOL</h4>
+                            <p>Cần nhập thêm ngay</p>
+                        </div>
+                        <div class="inv-count alert">Còn 2</div>
+                    </div>
+                    <div class="inv-item">
+                        <img src="img/vans3.webp" alt="sneaker">
+                        <div class="inv-info">
+                            <h4>VANS AUTHENTIC BLUE</h4>
+                            <p>Sắp hết hàng</p>
+                        </div>
+                        <div class="inv-count warning">Còn 5</div>
+                    </div>
+                    <div class="inv-item">
+                        <img src="img/vans1.webp" alt="sneaker">
+                        <div class="inv-info">
+                            <h4>VANS OLD SKOOL</h4>
+                            <p>Số lượng ổn định</p>
+                        </div>
+                        <div class="inv-count">120</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Danh sách sản phẩm</h3>
+                <button class="btn-add">+ Thêm Sản Phẩm</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình Ảnh</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Giá</th>
+                        <th>Tồn Kho</th>
+                        <th>Trạng Thái</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#V1</td>
+                        <td><img src="img/vans1.webp" width="40"></td>
+                        <td>VANS OLD SKOOL CLASSIC</td>
+                        <td>1.480.000₫</td>
+                        <td>25</td>
+                        <td><span class="status-stock">Còn hàng</span></td>
+                        <td>
+                            <button class="btn-edit">Sửa</button>
+                            <button class="btn-delete">Xóa</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#V8</td>
+                        <td><img src="img/vans8.webp" width="40"></td>
+                        <td>VANS KNU SKOOL</td>
+                        <td>2.160.000₫</td>
+                        <td>0</td>
+                        <td><span class="status-out">Hết hàng</span></td>
+                        <td>
+                            <button class="btn-edit">Sửa</button>
+                            <button class="btn-delete">Xóa</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+<script>
+    // Hàm này dành riêng cho nút Đăng xuất ở trang Admin
+    function handleAdminLogout() {
+        sessionStorage.clear(); // Xóa sạch bộ nhớ (xóa vai trò Admin)
+        window.location.href = 'dangnhap.html'; // Đá về trang đăng nhập
+    }
+</script>
+</html>

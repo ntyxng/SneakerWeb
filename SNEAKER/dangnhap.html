@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập - SNEAKER</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dangnhap.css">
+    <style>
+        .menu li a { text-decoration: none !important; color: black !important; font-size: 16px; }
+        .menu li a:hover { color: #e53935 !important; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo"></div>
+    <div class="top-center">Vietnamese | Store Locator | Track Order | Help</div>
+</div>
+
+<header class="header">
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: black; font-weight: bold; font-size: 24px;">SNEAKER</a>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li class="sale"><a href="sale.html">SALE</a></li>
+    </ul>
+    <div class="icons">
+        <a href="dangnhap.html" style="text-decoration: none; color: black; font-weight: bold;"><span>Sign In</span></a>
+        <a href="yeuthich.html" style="text-decoration: none; color: black;"><span>♡</span></a>
+        <a href="thanhtoan.html" style="text-decoration: none; color: black;"><span>🛒</span></a>
+        <span>🔍</span>
+    </div>
+</header>
+
+<section class="auth-section">
+    <div class="auth-container">
+        <h2 class="auth-title">Đăng Nhập</h2>
+        <p class="auth-subtitle">Chào mừng bạn trở lại với SNEAKER</p>
+
+        <form class="auth-form" onsubmit="xuLyDangNhap(event)">
+            <div class="form-group">
+                <label>Email của bạn *</label>
+                <input type="email" placeholder="Nhập email..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>Mật khẩu *</label>
+                <input type="password" placeholder="Nhập mật khẩu..." required>
+            </div>
+
+            <div class="auth-options">
+                <label><input type="checkbox"> Ghi nhớ đăng nhập</label>
+                <a href="#">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="btn-auth">ĐĂNG NHẬP</button>
+        </form>
+
+        <div class="social-login">
+            <p>Hoặc đăng nhập bằng</p>
+            <div class="social-btns">
+                <button class="btn-social">Google</button>
+                <button class="btn-social">Facebook</button>
+            </div>
+        </div>
+
+        <div class="auth-switch">
+            Chưa có tài khoản? <a href="dangky.html">Đăng ký ngay</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-duoi"><p>© 2026 SNEAKER. All rights reserved.</p></div>
+</footer>
+
+<script>
+    async function xuLyDangNhap(event) {
+        event.preventDefault(); 
+
+        const email = document.querySelector('input[type="email"]').value;
+        const password = document.querySelector('input[type="password"]').value;
+
+        try {
+            const response = await fetch('http://localhost:3000/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // LƯU THÔNG TIN VÀO TRÌNH DUYỆT
+                sessionStorage.setItem('userName', data.user.HoTen);
+                sessionStorage.setItem('userRole', data.user.VaiTro);
+
+                // PHÂN LUỒNG ĐIỀU HƯỚNG
+                if (data.user.VaiTro === 'Admin') {
+                    // Nếu là Admin thì vào thẳng trang quản trị Linh mới gửi
+                    alert(" Đang vào trang Quản trị...");
+                    window.location.href = "admin.html"; 
+                } else {
+                    // Nếu là Khách thì vào trang chủ mua giày
+                    alert("Đăng nhập thành công! Chào " + data.user.HoTen);
+                    window.location.href = "index.html"; 
+                }
+            } else {
+                alert("Lỗi: " + data.message);
+            }
+        } catch (error) {
+            console.error("Lỗi kết nối:", error);
+            alert("Không thể kết nối đến máy chủ. Hãy đảm bảo bạn đã chạy file server.js!");
+        }
+    }
+</script>
+
+</body>
+</html>

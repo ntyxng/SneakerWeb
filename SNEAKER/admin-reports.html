@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Báo Cáo Doanh Thu - SNEAKER Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-reports.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="admin-logo">SNEAKER <span>ADMIN</span></div>
+        <ul class="nav-links">
+            <li><a href="admin.html">Trang Tổng Quan</a></li>
+            <li><a href="admin-orders.html">Quản Lý Đơn Hàng</a></li>
+            <li><a href="admin-products.html">Danh Sách Sản Phẩm</a></li>
+            <li><a href="admin-customers.html">Khách Hàng</a></li>
+            <li class="active"><a href="admin-reports.html">Báo Cáo Doanh Thu</a></li>
+            <li><a href="admin-settings.html">Cài Đặt</a></li>
+        </ul>
+        <div class="admin-logout"><a href="index.html">Đăng Xuất</a></div>
+    </div>
+
+    <div class="main-content">
+        <header class="admin-header">
+            <div class="header-title">
+                <h2>Báo Cáo Doanh Thu</h2>
+                <p>Thống kê tài chính và hiệu suất bán hàng.</p>
+            </div>
+            <div class="date-filter">
+                <input type="date"> <span>đến</span> <input type="date">
+                <button class="btn-filter">Lọc</button>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <p>Tổng Doanh Thu</p>
+                <h3>25.800.000₫</h3>
+                <span class="trend up">↑ 15% so với tháng trước</span>
+            </div>
+            <div class="kpi-card">
+                <p>Lợi Nhuận Gộp</p>
+                <h3 style="color: #2e7d32;">11.200.000₫</h3>
+                <span class="trend up">↑ 8% so với tháng trước</span>
+            </div>
+            <div class="kpi-card">
+                <p>Tổng Đơn Thành Công</p>
+                <h3>142</h3>
+                <span class="trend down">↓ 2% so với tháng trước</span>
+            </div>
+            <div class="kpi-card">
+                <p>Giá Trị Đơn Trung Bình</p>
+                <h3>2.294.000₫</h3>
+                <span class="trend up">↑ 5% so với tháng trước</span>
+            </div>
+        </div>
+
+        <div class="report-grid">
+            <div class="chart-section">
+                <h3>Biểu Đồ Doanh Thu (30 ngày)</h3>
+                <div class="mock-chart">
+                    <div class="bar" style="height: 40%;"></div>
+                    <div class="bar" style="height: 60%;"></div>
+                    <div class="bar" style="height: 30%;"></div>
+                    <div class="bar" style="height: 80%;"></div>
+                    <div class="bar" style="height: 50%;"></div>
+                    <div class="bar" style="height: 90%; background:#ff3d00;"></div>
+                    <div class="bar" style="height: 70%;"></div>
+                </div>
+            </div>
+
+            <div class="top-products">
+                <h3>Sản Phẩm Bán Chạy Nhất</h3>
+                <ul class="top-list">
+                    <li>
+                        <img src="img/vans1.webp">
+                        <div class="top-info">
+                            <h4>VANS OLD SKOOL CLASSIC</h4>
+                            <p>Đã bán: <strong>45 đôi</strong></p>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="img/vans8.webp">
+                        <div class="top-info">
+                            <h4>VANS KNU SKOOL</h4>
+                            <p>Đã bán: <strong>32 đôi</strong></p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

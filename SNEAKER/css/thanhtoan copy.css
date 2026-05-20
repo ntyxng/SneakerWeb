@@ -1,0 +1,223 @@
+/* RESET & CƠ BẢN */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f4f4; /* Chuyển nền xám nhạt để làm nổi form trắng */
+}
+
+/* CONTAINER CHÍNH - BỐ CỤC 2 CỘT */
+.trang-thanh-toan-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+/* ==== CỘT TRÁI: THÔNG TIN GIAO HÀNG ==== */
+.thong-tin-giao-hang {
+    flex: 1.5; /* Chiếm nhiều không gian hơn */
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.tieu-de-form {
+    font-size: 22px;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #000;
+}
+
+/* CSS Cho Form Nhập Liệu */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group-row .form-group {
+    flex: 1;
+}
+
+.thong-tin-giao-hang input, 
+.thong-tin-giao-hang textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box; /* Đảm bảo padding không làm tràn width */
+}
+
+.thong-tin-giao-hang input:focus, 
+.thong-tin-giao-hang textarea:focus {
+    border-color: #000;
+    outline: none;
+    background-color: #fff;
+}
+
+/* CSS Cho Phương Thức Thanh Toán */
+.phuong-thuc-thanh-toan {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tuy-chon-thanh-toan {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    background: #fafafa;
+    transition: 0.3s;
+}
+
+.tuy-chon-thanh-toan:hover {
+    border-color: #999;
+}
+
+.tuy-chon-thanh-toan input {
+    width: auto;
+    margin-right: 15px;
+    transform: scale(1.2);
+}
+
+/* Nút Xác Nhận */
+.nut-xac-nhan-dat-hang {
+    width: 100%;
+    padding: 18px;
+    margin-top: 30px;
+    background-color: #000;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.nut-xac-nhan-dat-hang:hover {
+    background-color: #333;
+}
+
+/* ==== CỘT PHẢI: TÓM TẮT ĐƠN HÀNG ==== */
+.khung-tom-tat-don-hang {
+    flex: 1; /* Chiếm ít không gian hơn cột trái */
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 30px;
+    position: sticky; /* Giúp khung đơn hàng trượt theo màn hình nếu form bên trái quá dài */
+    top: 20px;
+}
+
+.tieu-de-don-hang {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+    color: #000;
+}
+
+.duong-ke-ngang {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+.vat-pham-don-hang {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.anh-san-pham-nho {
+    width: 80px;
+    height: 80px;
+    background-color: #f6f6f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anh-san-pham-nho img {
+    max-width: 90%;
+    height: auto;
+}
+
+.ten-giay-nho {
+    font-size: 15px;
+    margin: 0 0 8px 0;
+    color: #333;
+    font-weight: bold;
+}
+
+.dong-thong-so {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.dong-thong-so span {
+    color: #555;
+}
+
+.phan-tinh-tien {
+    margin-top: 20px;
+    padding-bottom: 15px;
+}
+
+.dong-tien {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.chu-nghieng {
+    font-style: italic;
+    color: #666;
+    font-size: 14px;
+}
+
+.tong-ket-cuoi {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+.dong-tong-cong {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dong-tong-cong span:first-child {
+    font-size: 16px;
+    color: #000;
+    font-weight: bold;
+}
+
+.gia-tong-lon {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e53935; /* Đổi màu tổng tiền sang đỏ cho nổi bật */
+}
+
+/* Tối ưu cho màn hình điện thoại */
+@media (max-width: 768px) {
+    .trang-thanh-toan-container {
+        flex-direction: column-reverse; /* Ưu tiên hiển thị form nhập liệu trên mobile */
+    }
+    .form-group-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

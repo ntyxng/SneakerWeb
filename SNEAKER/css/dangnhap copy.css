@@ -1,0 +1,191 @@
+/* =========================================
+   STYLE CHO TRANG ĐĂNG NHẬP & ĐĂNG KÝ
+   ========================================= */
+
+/* Nền xám nhạt để làm nổi bật Form màu trắng */
+.auth-section {
+    background-color: #f5f5f5;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+/* Khung chứa Form (Card) */
+.auth-container {
+    background: #fff;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Các ô nhập liệu */
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: black;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+}
+
+/* Tùy chọn: Nhớ mật khẩu & Quên mật khẩu */
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.auth-options label {
+    font-weight: normal;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.auth-options input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.auth-options a {
+    color: #e53935;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.auth-options a:hover {
+    text-decoration: underline;
+}
+
+/* Nút Submit */
+.btn-auth {
+    width: 100%;
+    padding: 14px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-auth:hover {
+    background-color: #e53935; /* Đổi sang đỏ Vans khi hover */
+}
+
+/* Nút Mạng xã hội */
+.social-login {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.social-login p {
+    font-size: 13px;
+    color: #777;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.social-login p::before,
+.social-login p::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 25%;
+    height: 1px;
+    background: #ddd;
+}
+.social-login p::before { left: 0; }
+.social-login p::after { right: 0; }
+
+.social-btns {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-social {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-social:hover {
+    background: #f9f9f9;
+    border-color: #ccc;
+}
+
+/* Chuyển trang */
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-switch a {
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+}
+.auth-switch a:hover {
+    color: #e53935;
+    text-decoration: underline;
+}
